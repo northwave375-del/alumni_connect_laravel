@@ -1,0 +1,191 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Debug Panel Layout Protection */
+body {
+    position: relative;
+}
+
+/* Ensure debug panel doesn't interfere with existing layouts */
+#debug-panel {
+    isolation: isolate;
+}
+
+/* Custom styles for admin layout */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16rem; /* 256px */
+    height: 100vh;
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.admin-main {
+    margin-left: 16rem; /* 256px */
+    min-height: 100vh;
+    width: calc(100vw - 16rem);
+    max-width: calc(100vw - 16rem);
+}
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .admin-main {
+        margin-left: 0;
+        width: 100vw;
+        max-width: 100vw;
+    }
+}
+
+/* Additional layout improvements */
+.admin-main .container-fluid {
+    max-width: none;
+    width: 100%;
+}
+
+/* Header improvements */
+.admin-main header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Content area improvements */
+.admin-main main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card and component spacing */
+.admin-main .card,
+.admin-main .bg-white {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Table responsive improvements */
+.admin-main .table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* Status badge colors for alumni payments */
+.bg-green-100 { background-color: #dcfce7; }
+.text-green-800 { color: #166534; }
+.bg-yellow-100 { background-color: #fef3c7; }
+.text-yellow-800 { color: #92400e; }
+.bg-red-100 { background-color: #fee2e2; }
+.text-red-800 { color: #991b1b; }
+.bg-gray-100 { background-color: #f3f4f6; }
+.text-gray-800 { color: #1f2937; }
+
+/* Action button improvements */
+.admin-main .btn-group .btn {
+    margin-right: 0.25rem;
+}
+
+/* Chart container improvements */
+.admin-main canvas {
+    max-height: 400px;
+}
+
+/* Pagination improvements */
+.admin-main .pagination {
+    margin-bottom: 0;
+}
+
+/* Form improvements */
+.admin-main input:focus,
+.admin-main select:focus,
+.admin-main textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.admin-main input[type="date"] {
+    color-scheme: light;
+}
+
+.admin-main .form-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Button improvements */
+.admin-main button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 640px) {
+    .admin-main .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .admin-main table {
+        font-size: 0.875rem;
+    }
+    
+    .admin-main .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .admin-main .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-main .flex-col {
+        flex-direction: column;
+    }
+    
+    /* Payment detail page mobile improvements */
+    .admin-main .justify-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .admin-main .text-right {
+        text-align: left;
+    }
+    
+    /* Timeline mobile improvements */
+    .timeline {
+        padding-left: 20px;
+    }
+    
+    .timeline::before {
+        left: 10px;
+    }
+    
+    .timeline-marker {
+        left: -17px;
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+}
+
+.admin-main main {
+    overflow-x: hidden;
+}
